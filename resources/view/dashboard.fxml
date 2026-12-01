@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+====================================================================
+COUCHE : VIEW (tableau de bord décrit en FXML, réservé au manager)
+====================================================================
+Aucune logique métier, aucun SQL : tout est délégué au contrôleur
+fx:controller="controller.DashboardControleur".
+-->
+
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane stylesheets="@../css/dashboard.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DashboardControleur">
+
+    <!-- Bandeau du haut : titre et bouton rafraîchir -->
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="dash-bandeau">
+            <Label styleClass="dash-titre" text="📊  Tableau de bord" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button onAction="#onRafraichir" text="↺ Rafraîchir" />
+        </HBox>
+    </top>
+
+    <!-- Centre : tout le contenu défile verticalement -->
+    <center>
+        <ScrollPane fitToWidth="true" styleClass="dash-scroll">
+            <VBox spacing="16.0" styleClass="dash-contenu">
+
+                <!-- Chiffres clés -->
+                <HBox spacing="16.0">
+                    <VBox maxWidth="Infinity" styleClass="dash-carte" HBox.hgrow="ALWAYS">
+                        <Label styleClass="dash-carte-libelle" text="Chiffre d'affaires" />
+                        <Label fx:id="labelCa" styleClass="dash-carte-valeur" text="—" />
+                    </VBox>
+                    <VBox maxWidth="Infinity" styleClass="dash-carte" HBox.hgrow="ALWAYS">
+                        <Label styleClass="dash-carte-libelle" text="Billets vendus" />
+                        <Label fx:id="labelBillets" styleClass="dash-carte-valeur" text="—" />
+                    </VBox>
+                    <VBox maxWidth="Infinity" styleClass="dash-carte" HBox.hgrow="ALWAYS">
+                        <Label styleClass="dash-carte-libelle" text="Billets annulés" />
+                        <Label fx:id="labelAnnules" styleClass="dash-carte-valeur" text="—" />
+                    </VBox>
+                    <VBox maxWidth="Infinity" styleClass="dash-carte" HBox.hgrow="ALWAYS">
+                        <Label styleClass="dash-carte-libelle" text="Note moyenne des avis" />
+                        <Label fx:id="labelNoteMoyenne" styleClass="dash-carte-valeur" text="—" />
+                    </VBox>
+                </HBox>
+
+                <!-- Graphiques du chiffre d'affaires -->
+                <HBox spacing="16.0">
+                    <BarChart fx:id="graphiqueFilms" animated="false" legendVisible="false" maxWidth="Infinity" prefHeight="300.0" prefWidth="1.0" styleClass="dash-graphique" title="Chiffre d'affaires par film" HBox.hgrow="ALWAYS">
+                        <xAxis>
+                            <CategoryAxis />
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="CA (€)" />
+                        </yAxis>
+                    </BarChart>
+                    <LineChart fx:id="graphiqueJours" animated="false" createSymbols="true" legendVisible="false" maxWidth="Infinity" prefHeight="300.0" prefWidth="1.0" styleClass="dash-graphique" title="Chiffre d'affaires des 30 derniers jours" HBox.hgrow="ALWAYS">
+                        <xAxis>
+                            <CategoryAxis />
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis label="CA (€)" />
+                        </yAxis>
+                    </LineChart>
+                </HBox>
+
+                <!-- Détail par film -->
+                <Label styleClass="dash-titre-section" text="Détail par film" />
+                <TableView fx:id="tableFilms" prefHeight="220.0">
+                    <placeholder>
+                        <Label text="Aucun film" />
+                    </placeholder>
+                    <columns>
+                        <TableColumn fx:id="colFilm" prefWidth="280.0" text="Film" />
+                        <TableColumn fx:id="colBillets" prefWidth="120.0" style="-fx-alignment: CENTER-RIGHT;" text="Billets vendus" />
+                        <TableColumn fx:id="colCa" prefWidth="130.0" style="-fx-alignment: CENTER-RIGHT;" text="CA" />
+                        <TableColumn fx:id="colNote" prefWidth="130.0" style="-fx-alignment: CENTER-RIGHT;" text="Note moyenne" />
+                        <TableColumn fx:id="colNbAvis" prefWidth="90.0" style="-fx-alignment: CENTER-RIGHT;" text="Avis" />
+                    </columns>
+                </TableView>
+
+                <!-- Avis des clients -->
+                <HBox alignment="CENTER_LEFT" spacing="12.0">
+                    <Label styleClass="dash-titre-section" text="Avis des clients" />
+                    <Region HBox.hgrow="ALWAYS" />
+                    <Label fx:id="labelResumeAvis" styleClass="dash-resume" />
+                    <Label styleClass="dash-resume" text="Film :" />
+                    <ComboBox fx:id="comboFilm" prefWidth="220.0" styleClass="dash-combo" />
+                </HBox>
+                <TableView fx:id="tableAvis" prefHeight="260.0">
+                    <placeholder>
+                        <Label text="Aucun avis" />
+                    </placeholder>
+                    <columns>
+                        <TableColumn fx:id="colAvisFilm" prefWidth="180.0" text="Film" />
+                        <TableColumn fx:id="colAvisClient" prefWidth="140.0" text="Client" />
+                        <TableColumn fx:id="colAvisNote" prefWidth="80.0" style="-fx-alignment: CENTER-RIGHT;" text="Note" />
+                        <TableColumn fx:id="colAvisCommentaire" prefWidth="380.0" text="Commentaire" />
+                        <TableColumn fx:id="colAvisDate" prefWidth="130.0" text="Date" />
+                    </columns>
+                </TableView>
+
+            </VBox>
+        </ScrollPane>
+    </center>
+
+</BorderPane>

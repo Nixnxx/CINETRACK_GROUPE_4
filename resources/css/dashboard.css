@@ -1,0 +1,105 @@
+/* =====================================================================
+   Tableau de bord manager (chargé uniquement par dashboard.fxml).
+   Réutilise les couleurs définies dans theme.css (-couleur-...).
+   ===================================================================== */
+
+.dash-bandeau {
+    -fx-background-color: -couleur-panneau;
+    -fx-border-color: -couleur-bordure;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 12 16 12 16;
+}
+
+.dash-titre {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.dash-titre-section {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.dash-resume {
+    -fx-text-fill: -couleur-texte-doux;
+}
+
+.dash-scroll,
+.dash-scroll > .viewport {
+    -fx-background-color: -couleur-fond;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.dash-contenu {
+    -fx-padding: 16;
+}
+
+/* Cartes de chiffres clés */
+.dash-carte {
+    -fx-background-color: -couleur-panneau;
+    -fx-border-color: -couleur-bordure;
+    -fx-border-width: 1;
+    -fx-padding: 14 18 14 18;
+    -fx-spacing: 4;
+}
+
+.dash-carte-libelle {
+    -fx-text-fill: -couleur-texte-doux;
+    -fx-font-size: 12px;
+}
+
+.dash-carte-valeur {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+/* Graphiques */
+.dash-graphique {
+    -fx-background-color: -couleur-panneau;
+    -fx-border-color: -couleur-bordure;
+    -fx-border-width: 1;
+    -fx-padding: 8;
+}
+
+.dash-graphique .chart-title {
+    -fx-text-fill: -couleur-texte;
+}
+
+.dash-graphique .axis {
+    -fx-tick-label-fill: -couleur-texte-doux;
+}
+
+.dash-graphique .axis-label {
+    -fx-text-fill: -couleur-texte-doux;
+}
+
+.dash-graphique .chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.dash-graphique .chart-vertical-grid-lines,
+.dash-graphique .chart-horizontal-grid-lines {
+    -fx-stroke: -couleur-bordure;
+}
+
+.dash-graphique .default-color0.chart-bar {
+    -fx-bar-fill: -couleur-accent;
+}
+
+.dash-graphique .default-color0.chart-series-line {
+    -fx-stroke: -couleur-accent;
+}
+
+.dash-graphique .default-color0.chart-line-symbol {
+    -fx-background-color: -couleur-accent, -couleur-panneau;
+}
+
+/* Liste déroulante des films */
+.dash-combo {
+    -fx-background-color: -couleur-champ;
+}
+
+.dash-combo .list-cell {
+    -fx-text-fill: -couleur-texte;
+}

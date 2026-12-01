@@ -30,6 +30,13 @@ public class UtilisateurService {
         return utilisateurCourant != null && utilisateurCourant.estAdmin();
     }
 
+    // Vrai si l'utilisateur connecté a le rôle manager.
+    // Adapte "MANAGER" à la valeur exacte du rôle stockée en base.
+    public static boolean estManagerConnecte() {
+        return utilisateurCourant != null
+                && "MANAGER".equalsIgnoreCase(utilisateurCourant.getRole());
+    }
+
     // Retourne null si la connexion réussit, sinon le message d'erreur à afficher
     public String connecter(String login, String motDePasse) throws SQLException {
         if (login == null || login.isBlank() || motDePasse == null || motDePasse.isEmpty()) {
@@ -87,7 +94,7 @@ public class UtilisateurService {
                     + "(lettres, chiffres, point, tiret, underscore).");
         }
         if (motDePasse == null || motDePasse.length() < 6) {
-               throw new IllegalArgumentException("Le mot de passe doit contenir au moins 6 caractères.");
+            throw new IllegalArgumentException("Le mot de passe doit contenir au moins 6 caractères.");
         }
         if (!motDePasse.equals(confirmationMotDePasse)) {
             throw new IllegalArgumentException("Les deux mots de passe ne correspondent pas.");

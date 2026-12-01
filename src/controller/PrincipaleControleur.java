@@ -14,8 +14,10 @@ import java.io.IOException;
 
 /*
   PrincipaleControleur : contrôleur de la fenêtre principale (principale.fxml).
-  Il affiche le bon rôle, cache la section Administration aux gestionnaires,
+  Il affiche le bon rôle, cache les sections selon le rôle (admin, gestionnaire, manager),
   charge les écrans FXML dans la zone centrale et passe de l'un à l'autre.
+  Le manager n'a accès qu'au tableau de bord des statistiques.
+  L'admin et le gestionnaire peuvent ajouter l'avis d'un client (accès rapide).
  */
 public class PrincipaleControleur {
 
@@ -25,24 +27,28 @@ public class PrincipaleControleur {
     @FXML private Label sousTitreAccueil;
     @FXML private StackPane zoneCentrale;
     @FXML private VBox ecranAccueil;
+    @FXML private VBox sectionGestion;
     @FXML private VBox sectionAdmin;
+    @FXML private VBox sectionManager;
     @FXML private Button btnFilms;
     @FXML private Button btnSeances;
     @FXML private Button btnBilletterie;
     @FXML private Button btnLogs;
     @FXML private Button btnUtilisateurs;
     @FXML private Button btnClients;
+    @FXML private Button btnDashboard;
 
     private String role;
     private Button btnActif = null;
 
     // Un écran par section (comme le CardLayout en Swing)
-    private Pane ecranFilms;
-    private Pane ecranSeances;
-    private Pane ecranBilletterie;
+    private Pane ecranFilms;          // admin et gestionnaire
+    private Pane ecranSeances;        // admin et gestionnaire
+    private Pane ecranBilletterie;    // admin et gestionnaire
     private Pane ecranLogs;           // admin uniquement
     private Pane ecranUtilisateurs;   // admin uniquement
-    private Pane ecranClients;         // admin uniquement
+    private Pane ecranClients;        // admin uniquement
+    private Pane ecranDashboard;      // manager uniquement
 
     private FilmControleur controleurFilms;
     private SeanceControleur controleurSeances;
@@ -50,6 +56,7 @@ public class PrincipaleControleur {
     private LogControleur controleurLogs;                    // admin uniquement
     private UtilisateurControleur controleurUtilisateurs;    // admin uniquement
     private ClientControleur controleurClients;              // admin uniquement
+    private DashboardControleur controleurDashboard;         // manager uniquement
 
     // Appelée automatiquement par JavaFX une fois le FXML chargé
     @FXML
@@ -69,53 +76,81 @@ public class PrincipaleControleur {
         if (estAdmin()) {
             texte = texte + "  —  Accès complet";
             sousTitreAccueil.getStyleClass().add("role-admin");
+        } else if (estManager()) {
+            texte = texte + "  —  Accès aux statistiques";
+            sousTitreAccueil.getStyleClass().add("role-gestionnaire");
         } else {
             texte = texte + "  —  Accès standard";
             sousTitreAccueil.getStyleClass().add("role-gestionnaire");
         }
         sousTitreAccueil.setText(texte);
 
+        // Navigation films / séances / billetterie : pas pour le manager
+        sectionGestion.setVisible(!estManager());
+        sectionGestion.setManaged(!estManager());
+
         // La section Administration n'existe que pour l'admin
         sectionAdmin.setVisible(estAdmin());
         sectionAdmin.setManaged(estAdmin());
 
-        // Chargement des écrans décrits en FXML
-        FXMLLoader chargeur = chargerFxml("films.fxml");
-        ecranFilms = chargeur.getRoot();
-        controleurFilms = chargeur.getController();
+        // La section Manager n'existe que pour le manager
+        sectionManager.setVisible(estManager());
+        sectionManager.setManaged(estManager());
 
-        chargeur = chargerFxml("seances.fxml");
-        ecranSeances = chargeur.getRoot();
-        controleurSeances = chargeur.getController();
+        // Chargement des écrans décrits en FXML (jamais pour le manager)
+        if (!estManager()) {
+            FXMLLoader chargeur = chargerFxml("films.fxml");
+            ecranFilms = chargeur.getRoot();
+            controleurFilms = chargeur.getController();
 
-        chargeur = chargerFxml("billetterie.fxml");
-        ecranBilletterie = chargeur.getRoot();
-        controleurBilletterie = chargeur.getController();
+            chargeur = chargerFxml("seances.fxml");
+            ecranSeances = chargeur.getRoot();
+            controleurSeances = chargeur.getController();
 
-        zoneCentrale.getChildren().addAll(ecranFilms, ecranSeances, ecranBilletterie);
+            chargeur = chargerFxml("billetterie.fxml");
+            ecranBilletterie = chargeur.getRoot();
+            controleurBilletterie = chargeur.getController();
 
-        if (estAdmin()) {
-            chargeur = chargerFxml("logs.fxml");
-            ecranLogs = chargeur.getRoot();
-            controleurLogs = chargeur.getController();
+            zoneCentrale.getChildren().addAll(ecranFilms, ecranSeances, ecranBilletterie);
 
-            chargeur = chargerFxml("utilisateurs.fxml");
-            ecranUtilisateurs = chargeur.getRoot();
-            controleurUtilisateurs = chargeur.getController();
+            if (estAdmin()) {
+                chargeur = chargerFxml("logs.fxml");
+                ecranLogs = chargeur.getRoot();
+                controleurLogs = chargeur.getController();
 
-            chargeur = chargerFxml("clients.fxml");
-            ecranClients = chargeur.getRoot();
-            controleurClients = chargeur.getController();
+                chargeur = chargerFxml("utilisateurs.fxml");
+                ecranUtilisateurs = chargeur.getRoot();
+                controleurUtilisateurs = chargeur.getController();
 
-            zoneCentrale.getChildren().addAll(ecranLogs, ecranUtilisateurs, ecranClients);
+                chargeur = chargerFxml("clients.fxml");
+                ecranClients = chargeur.getRoot();
+                controleurClients = chargeur.getController();
+
+                zoneCentrale.getChildren().addAll(ecranLogs, ecranUtilisateurs, ecranClients);
+            }
         }
 
-        afficherVue("ACCUEIL");
         mettreAJourStatut("CinéTrack prêt  |  Rôle : " + role);
+
+        // Le manager arrive directement sur le tableau de bord
+        if (estManager()) {
+            onDashboard();
+        } else {
+            afficherVue("ACCUEIL");
+        }
     }
 
     private boolean estAdmin() {
         return "admin".equals(role);
+    }
+
+    private boolean estManager() {
+        return "manager".equalsIgnoreCase(role);
+    }
+
+    // L'ajout manuel d'un avis est réservé à l'admin et au gestionnaire
+    private boolean peutAjouterAvis() {
+        return estAdmin() || "gestionnaire".equalsIgnoreCase(role);
     }
 
     // Charge un écran décrit en FXML : le FXMLLoader crée le contrôleur (fx:controller).
@@ -132,45 +167,77 @@ public class PrincipaleControleur {
 
     // =========================================================
     //  Boutons du menu de gauche (appelés par principale.fxml)
+    //  Les boutons sont cachés au manager, et chaque méthode
+    //  refuse aussi l'accès par sécurité.
     // =========================================================
     @FXML
     private void onFilms() {
+        if (estManager()) return;
         afficherVue("FILMS");
         setActif(btnFilms);
     }
 
     @FXML
     private void onSeances() {
+        if (estManager()) return;
         afficherVue("SEANCES");
         setActif(btnSeances);
     }
 
     @FXML
     private void onBilletterie() {
+        if (estManager()) return;
         afficherVue("BILLETTERIE");
         setActif(btnBilletterie);
     }
 
     @FXML
     private void onLogs() {
+        if (!estAdmin()) return;
         afficherVue("LOGS");
         setActif(btnLogs);
     }
 
     @FXML
     private void onUtilisateurs() {
+        if (!estAdmin()) return;
         afficherVue("UTILISATEURS");
         setActif(btnUtilisateurs);
     }
 
     @FXML
     private void onClients() {
+        if (!estAdmin()) return;
         afficherVue("CLIENTS");
         setActif(btnClients);
     }
 
+    // Tableau de bord du manager : l'écran est chargé au premier appel,
+    // puis simplement rafraîchi aux ouvertures suivantes (chiffres et avis à jour).
+    @FXML
+    private void onDashboard() {
+        if (!estManager()) {
+            return;
+        }
+        if (ecranDashboard == null) {
+            if (getClass().getResource("/view/dashboard.fxml") == null) {
+                mettreAJourStatut("Tableau de bord indisponible : /view/dashboard.fxml introuvable.");
+                return;
+            }
+            FXMLLoader chargeur = chargerFxml("dashboard.fxml");
+            ecranDashboard = chargeur.getRoot();
+            controleurDashboard = chargeur.getController();
+            zoneCentrale.getChildren().add(ecranDashboard);
+        } else if (controleurDashboard != null) {
+            controleurDashboard.rafraichir();
+        }
+        afficherVue("DASHBOARD");
+        setActif(btnDashboard);
+    }
+
     @FXML
     private void onRechercheGenre() {
+        if (estManager()) return;
         afficherVue("FILMS");
         setActif(btnFilms);
         controleurFilms.ouvrirRechercheGenre();
@@ -178,9 +245,26 @@ public class PrincipaleControleur {
 
     @FXML
     private void onPlanning() {
+        if (estManager()) return;
         afficherVue("SEANCES");
         setActif(btnSeances);
         controleurSeances.chargerPlanningAujourdhui();
+    }
+
+    // Ouvre le formulaire d'ajout d'un avis client (admin et gestionnaire)
+    @FXML
+    private void onAjouterAvis() {
+        if (!peutAjouterAvis()) return;
+
+        if (new DialogueAvis().afficher(fenetre())) {
+            mettreAJourStatut("Avis client enregistré  |  Rôle : " + role);
+            DialogueMessageControleur.info(fenetre(), "Succès", "Avis enregistré avec succès !");
+
+            // Un nouveau client a pu être créé : on met à jour l'écran Clients (admin)
+            if (controleurClients != null) {
+                controleurClients.rafraichir();
+            }
+        }
     }
 
     @FXML
@@ -219,10 +303,11 @@ public class PrincipaleControleur {
         montrerEcran(ecranLogs, nomVue.equals("LOGS"));
         montrerEcran(ecranUtilisateurs, nomVue.equals("UTILISATEURS"));
         montrerEcran(ecranClients, nomVue.equals("CLIENTS"));
+        montrerEcran(ecranDashboard, nomVue.equals("DASHBOARD"));
     }
 
     private void montrerEcran(Pane ecran, boolean visible) {
-        if (ecran != null) {          // null si l'écran est réservé à l'admin
+        if (ecran != null) {          // null si l'écran est réservé à un autre rôle
             ecran.setVisible(visible);
             ecran.setManaged(visible);
         }

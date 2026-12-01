@@ -1,0 +1,120 @@
+/*
+  Thème sombre du formulaire « Ajouter un avis » (DialogueAvis).
+  Même palette que le reste de CinéTrack. -fx-base assombrit d'un coup les
+  contrôles Modena (liste déroulante, calendrier, Spinner...), puis on affine.
+*/
+
+.dialog-pane {
+    -fx-base: #262b3a;
+    -fx-background: #1c202c;
+    -fx-background-color: #1c202c;
+    -fx-control-inner-background: #262b3a;
+    -fx-control-inner-background-alt: #1f2331;
+    -fx-text-base-color: #dce1f0;
+    -fx-accent: #3b82f6;
+    -fx-focus-color: #3b82f6;
+    -fx-faint-focus-color: transparent;
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 12px;
+}
+
+.dialog-pane .label {
+    -fx-text-fill: #dce1f0;
+}
+
+/* Bandeau du titre */
+.dialog-pane > .header-panel {
+    -fx-background-color: #12141c;
+    -fx-padding: 14 18 14 18;
+}
+
+.dialog-pane > .header-panel .label {
+    -fx-text-fill: #dce1f0;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* Champs de saisie */
+.dialog-pane .text-field,
+.dialog-pane .text-area,
+.dialog-pane .combo-box-base,
+.dialog-pane .spinner {
+    -fx-background-color: #262b3a;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-border-color: #373e50;
+    -fx-text-fill: #dce1f0;
+    -fx-prompt-text-fill: #78829b;
+    -fx-highlight-fill: #3b82f6;
+}
+
+.dialog-pane .text-area .content {
+    -fx-background-color: #262b3a;
+    -fx-background-radius: 0;
+}
+
+.dialog-pane .combo-box-base > .text-field,
+.dialog-pane .spinner > .text-field {
+    -fx-border-color: transparent;
+}
+
+.dialog-pane .text-field:focused,
+.dialog-pane .text-area:focused,
+.dialog-pane .combo-box-base:focused,
+.dialog-pane .spinner:focused {
+    -fx-border-color: #3b82f6;
+}
+
+.dialog-pane .combo-box .list-cell {
+    -fx-text-fill: #dce1f0;
+    -fx-background-color: transparent;
+}
+
+/* Calendrier de la date de naissance */
+.date-picker-popup {
+    -fx-background-color: #1c202c;
+    -fx-border-color: #373e50;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: #373e50;
+}
+
+.date-picker-popup .day-cell:selected {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+}
+
+/* Boutons */
+.dialog-pane .button {
+    -fx-background-color: #262b3a;
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+    -fx-text-fill: #dce1f0;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+
+.dialog-pane .button:hover {
+    -fx-background-color: #373e50;
+}
+
+/* Bouton « Enregistrer » (bouton par défaut du dialogue) */
+.dialog-pane .button:default {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.dialog-pane .button:default:hover {
+    -fx-background-color: #2563eb;
+}
+
+.dialog-pane .button:disabled {
+    -fx-opacity: 0.5;
+}
+
+.dialog-pane > .button-bar > .container {
+    -fx-background-color: #12141c;
+    -fx-padding: 10 16 10 16;
+}
