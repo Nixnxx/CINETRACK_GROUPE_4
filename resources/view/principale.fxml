@@ -50,6 +50,7 @@ le contrôleur fx:controller="controller.PrincipaleControleur".
                 <Button fx:id="btnFilms" maxWidth="Infinity" onAction="#onFilms" styleClass="nav-bouton" text="🎬  Films" />
                 <Button fx:id="btnSeances" maxWidth="Infinity" onAction="#onSeances" styleClass="nav-bouton" text="🕐  Séances" />
                 <Button fx:id="btnBilletterie" maxWidth="Infinity" onAction="#onBilletterie" styleClass="nav-bouton" text="🎟  Billetterie" />
+                <Button fx:id="btnGestionBillets" maxWidth="Infinity" onAction="#onGestionBillets" styleClass="nav-bouton" text="🎫  Gérer billet" />
                 <Button maxWidth="Infinity" onAction="#onRechercheGenre" styleClass="sous-bouton" text="› Rechercher par genre" />
 
                 <Region maxHeight="1.0" minHeight="1.0" prefHeight="1.0" styleClass="separateur">
@@ -73,7 +74,7 @@ le contrôleur fx:controller="controller.PrincipaleControleur".
                 <Label styleClass="section-label" text="ADMINISTRATION" />
                 <Button fx:id="btnLogs" maxWidth="Infinity" onAction="#onLogs" styleClass="nav-bouton" text="📋  Logs" />
                 <Button fx:id="btnUtilisateurs" maxWidth="Infinity" onAction="#onUtilisateurs" styleClass="nav-bouton" text="👥  Gestionnaires" />
-                <Button fx:id="btnClients" maxWidth="Infinity" onAction="#onClients" styleClass="nav-bouton" text="🧾  Clients" />
+                <Button fx:id="btnClients" maxWidth="Infinity" onAction="#onClients" styleClass="nav-bouton" text=" 👥 Clients" />
             </VBox>
 
             <!-- Section réservée au manager (cachée aux autres rôles par le contrôleur) -->

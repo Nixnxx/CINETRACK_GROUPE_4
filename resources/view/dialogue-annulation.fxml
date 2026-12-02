@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!--
+====================================================================
+COUCHE : VIEW (fenêtre qui demande combien de billets annuler)
+====================================================================
+Ouverte par DialogueAnnulationControleur.demander(...)
+fx:controller="controller.DialogueAnnulationControleur"
+-->
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="440.0" stylesheets="@../css/theme.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.DialogueAnnulationControleur">
+
+    <center>
+        <VBox spacing="14.0">
+            <padding>
+                <Insets bottom="20.0" left="24.0" right="24.0" top="24.0" />
+            </padding>
+            <Label fx:id="labelMessage" maxWidth="Infinity" wrapText="true" />
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+                <Label styleClass="libelle" text="Nombre de billets à annuler :" />
+                <Spinner fx:id="spinnerNombre" prefWidth="90.0" />
+            </HBox>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="8.0" styleClass="barre-dialogue">
+            <Button fx:id="btnRetour" onAction="#onRetour" prefWidth="90.0" styleClass="bouton-gris" text="Retour" />
+            <Button fx:id="btnValider" defaultButton="true" onAction="#onValider" prefWidth="150.0" styleClass="bouton-principal" text="Annuler les billets" />
+        </HBox>
+    </bottom>
+
+</BorderPane>

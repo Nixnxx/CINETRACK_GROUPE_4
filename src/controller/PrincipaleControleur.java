@@ -33,6 +33,7 @@ public class PrincipaleControleur {
     @FXML private Button btnFilms;
     @FXML private Button btnSeances;
     @FXML private Button btnBilletterie;
+    @FXML private Button btnGestionBillets;
     @FXML private Button btnLogs;
     @FXML private Button btnUtilisateurs;
     @FXML private Button btnClients;
@@ -45,6 +46,7 @@ public class PrincipaleControleur {
     private Pane ecranFilms;          // admin et gestionnaire
     private Pane ecranSeances;        // admin et gestionnaire
     private Pane ecranBilletterie;    // admin et gestionnaire
+    private Pane ecranGestionBillets; // admin et gestionnaire
     private Pane ecranLogs;           // admin uniquement
     private Pane ecranUtilisateurs;   // admin uniquement
     private Pane ecranClients;        // admin uniquement
@@ -53,6 +55,7 @@ public class PrincipaleControleur {
     private FilmControleur controleurFilms;
     private SeanceControleur controleurSeances;
     private BilletControleur controleurBilletterie;
+    private GestionBilletControleur controleurGestionBillets;  // admin et gestionnaire
     private LogControleur controleurLogs;                    // admin uniquement
     private UtilisateurControleur controleurUtilisateurs;    // admin uniquement
     private ClientControleur controleurClients;              // admin uniquement
@@ -111,7 +114,11 @@ public class PrincipaleControleur {
             ecranBilletterie = chargeur.getRoot();
             controleurBilletterie = chargeur.getController();
 
-            zoneCentrale.getChildren().addAll(ecranFilms, ecranSeances, ecranBilletterie);
+            chargeur = chargerFxml("gestion-billets.fxml");
+            ecranGestionBillets = chargeur.getRoot();
+            controleurGestionBillets = chargeur.getController();
+
+            zoneCentrale.getChildren().addAll(ecranFilms, ecranSeances, ecranBilletterie, ecranGestionBillets);
 
             if (estAdmin()) {
                 chargeur = chargerFxml("logs.fxml");
@@ -189,6 +196,13 @@ public class PrincipaleControleur {
         if (estManager()) return;
         afficherVue("BILLETTERIE");
         setActif(btnBilletterie);
+    }
+
+    @FXML
+    private void onGestionBillets() {
+        if (estManager()) return;
+        afficherVue("GESTION_BILLETS");
+        setActif(btnGestionBillets);
     }
 
     @FXML
@@ -296,10 +310,14 @@ public class PrincipaleControleur {
         if (nomVue.equals("BILLETTERIE") && controleurBilletterie != null) {
             controleurBilletterie.rafraichir();     // séances à jour à chaque ouverture
         }
+        if (nomVue.equals("GESTION_BILLETS") && controleurGestionBillets != null) {
+            controleurGestionBillets.rafraichir();  // liste des billets à jour
+        }
         montrerEcran(ecranAccueil, nomVue.equals("ACCUEIL"));
         montrerEcran(ecranFilms, nomVue.equals("FILMS"));
         montrerEcran(ecranSeances, nomVue.equals("SEANCES"));
         montrerEcran(ecranBilletterie, nomVue.equals("BILLETTERIE"));
+        montrerEcran(ecranGestionBillets, nomVue.equals("GESTION_BILLETS"));
         montrerEcran(ecranLogs, nomVue.equals("LOGS"));
         montrerEcran(ecranUtilisateurs, nomVue.equals("UTILISATEURS"));
         montrerEcran(ecranClients, nomVue.equals("CLIENTS"));
