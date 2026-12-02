@@ -5,6 +5,7 @@ import java.time.Period;
 import java.util.List;
 
 import dao.*;
+import model.AchatClient;
 import model.Billet;
 import model.Client;
 import model.Place;
@@ -108,11 +109,29 @@ public class BilletService {
         return "Achat impossible, réessayez.";
     }
 
+    // Annuler un billet (le DAO appelle la procédure stockée)
     public boolean annulerBillet(int idBillet) {
         return billetDAO.annuler(idBillet);
     }
 
     public List<Billet> getBilletsSeance(int idSeance) {
         return billetDAO.billetsSeance(idSeance);
+    }
+
+    // Les billets valides de chaque client, séance par séance (écran « Gérer billet »)
+    public List<AchatClient> getAchatsClients() {
+        return billetDAO.achatsClients();
+    }
+
+    // Annule les "nombre" premiers billets de la liste (un appel de la procédure par billet)
+    // Retourne le nombre de billets réellement annulés
+    public int annulerBillets(List<Integer> idsBillets, int nombre) {
+        int annules = 0;
+        for (int i = 0; i < nombre && i < idsBillets.size(); i++) {
+            if (billetDAO.annuler(idsBillets.get(i))) {
+                annules++;
+            }
+        }
+        return annules;
     }
 }

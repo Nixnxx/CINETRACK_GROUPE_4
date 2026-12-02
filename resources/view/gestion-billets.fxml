@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.GestionBilletControleur">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" styleClass="bandeau">
+            <Label styleClass="titre-section" text="Gérer les billets" />
+        </HBox>
+    </top>
+
+    <center>
+        <TableView fx:id="tableAchats">
+            <placeholder>
+                <Label text="Aucun billet valide" />
+            </placeholder>
+            <columns>
+                <TableColumn fx:id="colNumeros" prefWidth="150.0" text="N° de billet" />
+                <TableColumn fx:id="colClient" prefWidth="180.0" text="Client" />
+                <TableColumn fx:id="colSeance" prefWidth="280.0" text="Séance" />
+                <TableColumn fx:id="colNombre" prefWidth="130.0" text="Billets achetés" />
+            </columns>
+        </TableView>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER_LEFT" styleClass="barre-boutons">
+            <Label styleClass="libelle" text="Double-cliquez sur une ligne pour annuler des billets." />
+        </HBox>
+    </bottom>
+
+</BorderPane>
