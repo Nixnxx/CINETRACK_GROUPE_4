@@ -1,37 +1,59 @@
 /*
-  Thème sombre du formulaire « Ajouter un avis » (DialogueAvis).
-  Même palette que le reste de CinéTrack. -fx-base assombrit d'un coup les
-  contrôles Modena (liste déroulante, calendrier, Spinner...), puis on affine.
+  Thème noir / blanc / rouge du formulaire « Ajouter un avis » (DialogueAvis).
+  Fichier autonome : la palette est redéclarée ici car un dialogue est une
+  fenêtre séparée (elle suit les mêmes valeurs que theme.css).
+  -fx-base assombrit d'un coup les contrôles Modena, puis on affine.
 */
 
+.dialog-pane,
+.combo-box-popup,
+.date-picker-popup {
+    -couleur-fond: #0a0a0a;
+    -couleur-menu: #050505;
+    -couleur-panneau: #141414;
+    -couleur-champ: #1c1c1c;
+    -couleur-survol: #262626;
+    -couleur-bordure: #2c2c2c;
+    -couleur-texte: #f5f5f5;
+    -couleur-texte-doux: #8c8c8c;
+    -couleur-accent: #e11d2e;
+    -couleur-accent-survol: #c01624;
+}
+
 .dialog-pane {
-    -fx-base: #262b3a;
-    -fx-background: #1c202c;
-    -fx-background-color: #1c202c;
-    -fx-control-inner-background: #262b3a;
-    -fx-control-inner-background-alt: #1f2331;
-    -fx-text-base-color: #dce1f0;
-    -fx-accent: #3b82f6;
-    -fx-focus-color: #3b82f6;
+    -fx-base: -couleur-champ;
+    -fx-background: -couleur-panneau;
+    -fx-background-color: -couleur-panneau;
+    -fx-control-inner-background: -couleur-champ;
+    -fx-control-inner-background-alt: #191919;
+    -fx-text-base-color: -couleur-texte;
+    -fx-accent: -couleur-accent;
+    -fx-focus-color: -couleur-accent;
     -fx-faint-focus-color: transparent;
     -fx-font-family: "Segoe UI";
     -fx-font-size: 12px;
 }
 
 .dialog-pane .label {
-    -fx-text-fill: #dce1f0;
+    -fx-text-fill: -couleur-texte;
 }
 
 /* Bandeau du titre */
 .dialog-pane > .header-panel {
-    -fx-background-color: #12141c;
-    -fx-padding: 14 18 14 18;
+    -fx-background-color: -couleur-menu;
+    -fx-border-color: transparent transparent -couleur-accent transparent;
+    -fx-border-width: 0 0 2 0;
+    -fx-padding: 16 20 16 20;
 }
 
 .dialog-pane > .header-panel .label {
-    -fx-text-fill: #dce1f0;
-    -fx-font-size: 14px;
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
     -fx-font-weight: bold;
+}
+
+.dialog-pane > .content {
+    -fx-padding: 16 20 8 20;
 }
 
 /* Champs de saisie */
@@ -39,22 +61,25 @@
 .dialog-pane .text-area,
 .dialog-pane .combo-box-base,
 .dialog-pane .spinner {
-    -fx-background-color: #262b3a;
+    -fx-background-color: -couleur-champ;
     -fx-background-insets: 0;
-    -fx-background-radius: 0;
-    -fx-border-color: #373e50;
-    -fx-text-fill: #dce1f0;
-    -fx-prompt-text-fill: #78829b;
-    -fx-highlight-fill: #3b82f6;
+    -fx-background-radius: 5;
+    -fx-border-color: -couleur-bordure;
+    -fx-border-radius: 5;
+    -fx-text-fill: -couleur-texte;
+    -fx-prompt-text-fill: -couleur-texte-doux;
+    -fx-highlight-fill: -couleur-accent;
+    -fx-highlight-text-fill: white;
 }
 
 .dialog-pane .text-area .content {
-    -fx-background-color: #262b3a;
-    -fx-background-radius: 0;
+    -fx-background-color: -couleur-champ;
+    -fx-background-radius: 5;
 }
 
 .dialog-pane .combo-box-base > .text-field,
 .dialog-pane .spinner > .text-field {
+    -fx-background-color: transparent;
     -fx-border-color: transparent;
 }
 
@@ -62,59 +87,102 @@
 .dialog-pane .text-area:focused,
 .dialog-pane .combo-box-base:focused,
 .dialog-pane .spinner:focused {
-    -fx-border-color: #3b82f6;
+    -fx-border-color: -couleur-accent;
 }
 
 .dialog-pane .combo-box .list-cell {
-    -fx-text-fill: #dce1f0;
+    -fx-text-fill: -couleur-texte;
     -fx-background-color: transparent;
+}
+
+.combo-box-popup > .list-view {
+    -fx-background-color: -couleur-panneau;
+    -fx-border-color: -couleur-bordure;
+}
+
+.combo-box-popup > .list-view .list-cell {
+    -fx-background-color: -couleur-panneau;
+    -fx-text-fill: -couleur-texte;
+    -fx-padding: 7 12;
+}
+
+.combo-box-popup > .list-view .list-cell:filled:hover {
+    -fx-background-color: -couleur-survol;
+}
+
+.combo-box-popup > .list-view .list-cell:filled:selected {
+    -fx-background-color: -couleur-accent;
+    -fx-text-fill: white;
 }
 
 /* Calendrier de la date de naissance */
 .date-picker-popup {
-    -fx-background-color: #1c202c;
-    -fx-border-color: #373e50;
+    -fx-background-color: -couleur-panneau;
+    -fx-border-color: -couleur-bordure;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+}
+
+.date-picker-popup .month-year-pane,
+.date-picker-popup .calendar-grid {
+    -fx-background-color: -couleur-panneau;
+}
+
+.date-picker-popup .label,
+.date-picker-popup .day-cell {
+    -fx-text-fill: -couleur-texte;
 }
 
 .date-picker-popup .day-cell:hover {
-    -fx-background-color: #373e50;
+    -fx-background-color: -couleur-survol;
 }
 
 .date-picker-popup .day-cell:selected {
-    -fx-background-color: #3b82f6;
+    -fx-background-color: -couleur-accent;
     -fx-text-fill: white;
+}
+
+.date-picker-popup .today {
+    -fx-border-color: -couleur-accent;
+}
+
+.date-picker-popup .other-month {
+    -fx-opacity: 0.4;
 }
 
 /* Boutons */
 .dialog-pane .button {
-    -fx-background-color: #262b3a;
+    -fx-background-color: -couleur-champ;
     -fx-background-insets: 0;
-    -fx-background-radius: 0;
-    -fx-text-fill: #dce1f0;
-    -fx-padding: 8 16;
+    -fx-background-radius: 5;
+    -fx-border-color: -couleur-bordure;
+    -fx-border-radius: 5;
+    -fx-text-fill: -couleur-texte;
+    -fx-padding: 8 18;
     -fx-cursor: hand;
 }
 
 .dialog-pane .button:hover {
-    -fx-background-color: #373e50;
+    -fx-background-color: -couleur-survol;
 }
 
 /* Bouton « Enregistrer » (bouton par défaut du dialogue) */
 .dialog-pane .button:default {
-    -fx-background-color: #3b82f6;
+    -fx-background-color: -couleur-accent;
+    -fx-border-color: transparent;
     -fx-text-fill: white;
     -fx-font-weight: bold;
 }
 
 .dialog-pane .button:default:hover {
-    -fx-background-color: #2563eb;
+    -fx-background-color: -couleur-accent-survol;
 }
 
 .dialog-pane .button:disabled {
-    -fx-opacity: 0.5;
+    -fx-opacity: 0.45;
 }
 
 .dialog-pane > .button-bar > .container {
-    -fx-background-color: #12141c;
-    -fx-padding: 10 16 10 16;
+    -fx-background-color: -couleur-menu;
+    -fx-padding: 12 20 12 20;
 }

@@ -1,31 +1,65 @@
-.root {
-    -couleur-fond: #12141c;
-    -couleur-panneau: #1c202c;
-    -couleur-champ: #262b3a;
-    -couleur-bordure: #373e50;
-    -couleur-accent: #3b82f6;
-    -couleur-accent-survol: #2563eb;
-    -couleur-texte: #dce1f0;
-    -couleur-texte-doux: #78829b;
-    -couleur-erreur: #ef4444;
+/* =====================================================================
+   theme.css : thème global CinéTrack — noir, blanc et rouge.
+   Contient la palette, la typographie, les composants communs
+   (cartes, champs, boutons, tableaux, scrollbars, badges) et le menu de gauche.
+   Pour changer l'allure de l'appli, modifier d'abord le bloc « Palette ».
+   ===================================================================== */
 
+/* ---------- Palette ----------
+   Les popups (listes déroulantes, menus, infobulles) sont des fenêtres à part :
+   on leur redonne la palette pour que les -couleur-... existent aussi chez eux. */
+.root,
+.context-menu,
+.tooltip,
+.combo-box-popup,
+.date-picker-popup {
+    -couleur-fond: #0a0a0a;
+    -couleur-menu: #050505;
+    -couleur-panneau: #141414;
+    -couleur-panneau-alt: #191919;
+    -couleur-champ: #1c1c1c;
+    -couleur-survol: #262626;
+    -couleur-bordure: #2c2c2c;
+
+    -couleur-texte: #f5f5f5;
+    -couleur-texte-doux: #8c8c8c;
+
+    -couleur-accent: #e11d2e;
+    -couleur-accent-survol: #c01624;
+    -couleur-accent-doux: #2a0e12;
+    -couleur-selection: #4a1218;
+    -couleur-erreur: #ff4d5e;
+    -couleur-succes: #f5f5f5;
+}
+
+.root {
     -fx-background-color: -couleur-fond;
     -fx-font-family: "Segoe UI";
     -fx-font-size: 12px;
+    -fx-base: -couleur-champ;
+    -fx-accent: -couleur-accent;
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
 }
 
+/* ---------- Typographie ---------- */
 .label {
     -fx-text-fill: -couleur-texte;
 }
 
 .titre {
-    -fx-font-size: 22px;
+    -fx-font-size: 24px;
     -fx-font-weight: bold;
 }
 
-.sous-titre, .libelle {
+.sous-titre,
+.libelle {
     -fx-text-fill: -couleur-texte-doux;
     -fx-font-size: 12px;
+}
+
+.libelle {
+    -fx-font-weight: bold;
 }
 
 .erreur {
@@ -34,139 +68,482 @@
     -fx-font-style: italic;
 }
 
-.carte {
-    -fx-background-color: -couleur-panneau;
-    -fx-border-color: -couleur-bordure;
-    -fx-border-width: 1;
-    -fx-padding: 28 32 20 32;
+.admin-info {
+    -fx-text-fill: -couleur-accent;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
 }
 
-.text-field, .password-field {
+/* ---------- Cartes et panneaux ---------- */
+.carte {
+    -fx-background-color: -couleur-panneau;
+    -fx-background-radius: 8;
+    -fx-border-color: -couleur-bordure;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 28 32 20 32;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.6), 20, 0, 0, 6);
+}
+
+.formulaire-ligne {
+    -fx-background-color: -couleur-panneau-alt;
+    -fx-border-color: -couleur-bordure;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 10 16 10 16;
+}
+
+.separator .line {
+    -fx-border-color: -couleur-bordure;
+    -fx-background-color: -couleur-bordure;
+}
+
+/* ---------- Champs de saisie ---------- */
+.text-field,
+.password-field,
+.text-area,
+.spinner,
+.combo-box-base,
+.date-picker {
     -fx-background-color: -couleur-champ;
     -fx-background-insets: 0;
-    -fx-background-radius: 0;
+    -fx-background-radius: 5;
+    -fx-border-color: -couleur-bordure;
+    -fx-border-radius: 5;
     -fx-text-fill: -couleur-texte;
     -fx-prompt-text-fill: -couleur-texte-doux;
     -fx-highlight-fill: -couleur-accent;
-    -fx-border-color: -couleur-bordure;
-    -fx-padding: 6 8;
+    -fx-highlight-text-fill: white;
 }
 
-.text-field:focused, .password-field:focused {
+.text-field,
+.password-field {
+    -fx-padding: 8 10;
+}
+
+.text-area .content {
+    -fx-background-color: -couleur-champ;
+    -fx-background-radius: 5;
+}
+
+.text-field:focused,
+.password-field:focused,
+.text-area:focused,
+.spinner:focused,
+.combo-box-base:focused,
+.date-picker:focused {
     -fx-border-color: -couleur-accent;
 }
 
+.text-field:disabled,
+.password-field:disabled,
+.combo-box-base:disabled {
+    -fx-opacity: 0.5;
+}
+
+/* Champs imbriqués : pas de double bordure */
+.combo-box-base > .text-field,
+.spinner > .text-field,
+.date-picker > .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.combo-box-base > .arrow-button,
+.date-picker > .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-box-base > .arrow-button > .arrow,
+.date-picker > .arrow-button > .arrow {
+    -fx-background-color: -couleur-texte-doux;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: -couleur-texte;
+    -fx-background-color: transparent;
+}
+
+.combo-box-popup > .list-view {
+    -fx-background-color: -couleur-panneau;
+    -fx-border-color: -couleur-bordure;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+}
+
+.combo-box-popup > .list-view .list-cell {
+    -fx-background-color: -couleur-panneau;
+    -fx-text-fill: -couleur-texte;
+    -fx-padding: 7 12;
+}
+
+.combo-box-popup > .list-view .list-cell:filled:hover {
+    -fx-background-color: -couleur-survol;
+}
+
+.combo-box-popup > .list-view .list-cell:filled:selected {
+    -fx-background-color: -couleur-accent;
+    -fx-text-fill: white;
+}
+
+/* ---------- Cases à cocher ---------- */
+.check-box .box,
+.radio-button .radio {
+    -fx-background-color: -couleur-champ;
+    -fx-border-color: -couleur-bordure;
+}
+
+.check-box:selected .box {
+    -fx-background-color: -couleur-accent;
+    -fx-border-color: -couleur-accent;
+}
+
+.check-box .mark {
+    -fx-background-color: white;
+}
+
+/* ---------- Boutons ---------- */
 .button {
     -fx-background-color: -couleur-champ;
     -fx-background-insets: 0;
-    -fx-background-radius: 0;
+    -fx-background-radius: 5;
+    -fx-border-color: -couleur-bordure;
+    -fx-border-radius: 5;
     -fx-text-fill: -couleur-texte;
-    -fx-padding: 8 16;
+    -fx-padding: 8 18;
     -fx-cursor: hand;
 }
 
 .button:hover {
+    -fx-background-color: -couleur-survol;
+    -fx-border-color: #3d3d3d;
+}
+
+.button:pressed {
     -fx-background-color: -couleur-bordure;
+}
+
+.button:focused {
+    -fx-border-color: -couleur-accent;
+}
+
+.button:disabled {
+    -fx-opacity: 0.4;
 }
 
 .bouton-principal {
     -fx-background-color: -couleur-accent;
+    -fx-border-color: transparent;
     -fx-text-fill: white;
     -fx-font-size: 13px;
     -fx-font-weight: bold;
+    -fx-effect: dropshadow(gaussian, rgba(225, 29, 46, 0.35), 10, 0, 0, 2);
 }
 
 .bouton-principal:hover {
     -fx-background-color: -couleur-accent-survol;
+    -fx-border-color: transparent;
 }
 
-/* Tables : base sombre (remplace les blancs par défaut de Modena) */
+.bouton-principal:pressed {
+    -fx-background-color: derive(-couleur-accent-survol, -15%);
+}
+
+/* Bouton blanc (action secondaire forte) */
+.bouton-clair {
+    -fx-background-color: white;
+    -fx-border-color: transparent;
+    -fx-text-fill: #0a0a0a;
+    -fx-font-weight: bold;
+}
+
+.bouton-clair:hover {
+    -fx-background-color: #d9d9d9;
+    -fx-border-color: transparent;
+}
+
+/* Bouton de suppression : contour rouge, plein au survol */
+.bouton-danger {
+    -fx-background-color: transparent;
+    -fx-border-color: -couleur-accent;
+    -fx-text-fill: -couleur-accent;
+}
+
+.bouton-danger:hover {
+    -fx-background-color: -couleur-accent;
+    -fx-border-color: -couleur-accent;
+    -fx-text-fill: white;
+}
+
+/* ---------- Tableaux ---------- */
 .table-view {
     -fx-background-color: -couleur-panneau;
+    -fx-background-radius: 6;
     -fx-control-inner-background: -couleur-panneau;
-    -fx-control-inner-background-alt: #1f2331;
-    -fx-table-cell-border-color: -couleur-bordure;
+    -fx-control-inner-background-alt: -couleur-panneau-alt;
+    -fx-table-cell-border-color: transparent;
     -fx-border-color: -couleur-bordure;
+    -fx-border-radius: 6;
+    -fx-padding: 0;
 }
 
 .table-view .column-header-background {
-    -fx-background-color: -couleur-champ;
+    -fx-background-color: #0f0f0f;
+    -fx-background-radius: 6 6 0 0;
 }
 
 .table-view .column-header,
 .table-view .filler {
-    -fx-background-color: -couleur-champ;
+    -fx-background-color: #0f0f0f;
     -fx-border-color: -couleur-bordure;
-    -fx-border-width: 0 1 1 0;
-    -fx-size: 30;
+    -fx-border-width: 0 0 2 0;
+    -fx-size: 36;
 }
 
 .table-view .column-header .label {
-    -fx-text-fill: -couleur-texte;
+    -fx-text-fill: -couleur-texte-doux;
+    -fx-font-size: 11px;
     -fx-font-weight: bold;
+    -fx-alignment: center-left;
+}
+
+.table-view .placeholder .label {
+    -fx-text-fill: -couleur-texte-doux;
+    -fx-font-style: italic;
 }
 
 .table-row-cell {
     -fx-background-color: -couleur-panneau;
     -fx-border-color: transparent;
+    -fx-cell-size: 34;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: -couleur-panneau-alt;
 }
 
 .table-row-cell .table-cell {
     -fx-text-fill: -couleur-texte;
     -fx-border-color: transparent;
+    -fx-padding: 0 10;
+    -fx-alignment: center-left;
 }
 
 .table-row-cell:empty {
     -fx-background-color: -couleur-panneau;
 }
 
-/* Séances : couleur de ligne selon les places restantes */
-.table-row-cell.ligne-places-zero    { -fx-background-color: #3c1414; }
-.table-row-cell.ligne-places-faibles { -fx-background-color: #37280a; }
+.table-row-cell:filled:hover {
+    -fx-background-color: -couleur-survol;
+}
 
-/* Logs : couleur de ligne selon l'action (mêmes couleurs que les badges) */
+/* Séances : couleur de ligne selon les places restantes */
+.table-row-cell.ligne-places-zero {
+    -fx-background-color: #3a0d12;
+    -fx-border-color: transparent transparent transparent -couleur-accent;
+    -fx-border-width: 0 0 0 3;
+}
+.table-row-cell.ligne-places-faibles {
+    -fx-background-color: #24100f;
+    -fx-border-color: transparent transparent transparent #8a2a30;
+    -fx-border-width: 0 0 0 3;
+}
+
+/* Logs : couleur de ligne selon l'action (mêmes teintes que les badges) */
 .table-row-cell.ligne-insert {
-    -fx-background-color: #16351f;
-    -fx-border-color: transparent transparent transparent #22783c;
+    -fx-background-color: #1b1b1b;
+    -fx-border-color: transparent transparent transparent #f5f5f5;
     -fx-border-width: 0 0 0 3;
 }
 .table-row-cell.ligne-update {
-    -fx-background-color: #172a52;
-    -fx-border-color: transparent transparent transparent #3b82f6;
+    -fx-background-color: #1b1b1b;
+    -fx-border-color: transparent transparent transparent #8c8c8c;
     -fx-border-width: 0 0 0 3;
 }
 .table-row-cell.ligne-delete {
-    -fx-background-color: #4a1919;
-    -fx-border-color: transparent transparent transparent #b42828;
+    -fx-background-color: #3a0d12;
+    -fx-border-color: transparent transparent transparent -couleur-accent;
     -fx-border-width: 0 0 0 3;
 }
 .table-row-cell.ligne-connexion {
     -fx-background-color: -couleur-panneau;
 }
 
-/* La sélection doit toujours rester visible : cette règle doit rester APRÈS les couleurs ci-dessus */
-.table-row-cell:filled:selected { -fx-background-color: #28468c; }
-.table-row-cell:filled:selected .table-cell { -fx-text-fill: white; }
+/* La sélection doit toujours rester visible : garder ces règles APRÈS les couleurs ci-dessus */
+.table-row-cell:filled:selected {
+    -fx-background-color: -couleur-selection;
+    -fx-border-color: transparent transparent transparent -couleur-accent;
+    -fx-border-width: 0 0 0 3;
+}
+.table-row-cell:filled:selected .table-cell {
+    -fx-text-fill: white;
+}
 
-/* Logs : légende en bas de l'écran */
+/* ---------- Badges (légende des logs) ---------- */
 .badge-log {
     -fx-font-size: 10px;
     -fx-font-weight: bold;
-    -fx-padding: 2 8 2 8;
+    -fx-padding: 2 10 2 10;
     -fx-border-width: 1;
-    -fx-border-radius: 3;
+    -fx-border-radius: 10;
 }
-.badge-insert    { -fx-text-fill: #22783c; -fx-border-color: #22783c; }
-.badge-update    { -fx-text-fill: #3b82f6; -fx-border-color: #3b82f6; }
-.badge-delete    { -fx-text-fill: #b42828; -fx-border-color: #b42828; }
-.badge-connexion { -fx-text-fill: #b48c14; -fx-border-color: #b48c14; }
+.badge-insert    { -fx-text-fill: #f5f5f5; -fx-border-color: #f5f5f5; }
+.badge-update    { -fx-text-fill: #8c8c8c; -fx-border-color: #8c8c8c; }
+.badge-delete    { -fx-text-fill: #e11d2e; -fx-border-color: #e11d2e; }
+.badge-connexion { -fx-text-fill: #5c5c5c; -fx-border-color: #5c5c5c; }
 
-/* Gestionnaires : ligne du formulaire de création + mention « Administration » */
-.formulaire-ligne {
-    -fx-background-color: #202534;
-    -fx-padding: 10 16 10 16;
+/* ---------- Défilement ---------- */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
 }
-.admin-info {
-    -fx-text-fill: #fab432;
-    -fx-font-size: 12px;
+
+.scroll-pane > .viewport,
+.scroll-pane > .corner {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+}
+
+.scroll-bar:vertical   { -fx-pref-width: 10; }
+.scroll-bar:horizontal { -fx-pref-height: 10; }
+
+.scroll-bar > .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-bar > .thumb {
+    -fx-background-color: #333333;
+    -fx-background-insets: 2;
+    -fx-background-radius: 6;
+}
+
+.scroll-bar > .thumb:hover {
+    -fx-background-color: -couleur-accent;
+}
+
+.scroll-bar > .increment-button,
+.scroll-bar > .decrement-button {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.scroll-bar > .increment-button > .increment-arrow,
+.scroll-bar > .decrement-button > .decrement-arrow {
+    -fx-shape: " ";
+    -fx-padding: 0;
+}
+
+/* ---------- Menus contextuels et infobulles ---------- */
+.context-menu {
+    -fx-background-color: -couleur-panneau;
+    -fx-border-color: -couleur-bordure;
+    -fx-background-radius: 5;
+    -fx-border-radius: 5;
+}
+
+.menu-item:focused {
+    -fx-background-color: -couleur-accent;
+}
+
+.menu-item .label {
+    -fx-text-fill: -couleur-texte;
+}
+
+.menu-item:focused .label {
+    -fx-text-fill: white;
+}
+
+.tooltip {
+    -fx-background-color: #000000;
+    -fx-text-fill: white;
+    -fx-border-color: -couleur-accent;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-font-size: 11px;
+}
+
+/* =====================================================================
+   Cadre de l'application : menu de gauche + zone centrale (principale.fxml)
+   styleClass à poser dans le FXML : menu-lateral, menu-logo, menu-section,
+   menu-bouton (+ menu-bouton-actif sur l'écran affiché), zone-contenu.
+   ===================================================================== */
+.menu-lateral {
+    -fx-background-color: -couleur-menu;
+    -fx-border-color: -couleur-bordure;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 20 0 16 0;
+    -fx-spacing: 2;
+}
+
+.menu-logo {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-padding: 0 22 16 22;
+}
+
+.menu-section {
+    -fx-text-fill: -couleur-texte-doux;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 16 22 6 22;
+}
+
+.menu-bouton {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-border-color: transparent;
+    -fx-border-width: 0 0 0 3;
+    -fx-text-fill: -couleur-texte-doux;
+    -fx-font-size: 13px;
+    -fx-alignment: center-left;
+    -fx-padding: 11 22 11 19;
+    -fx-max-width: infinity;
+}
+
+.menu-bouton:hover {
+    -fx-background-color: -couleur-panneau;
+    -fx-border-color: transparent;
+    -fx-text-fill: white;
+}
+
+.menu-bouton-actif,
+.menu-bouton-actif:hover {
+    -fx-background-color: -couleur-accent-doux;
+    -fx-border-color: transparent transparent transparent -couleur-accent;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.menu-utilisateur {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 0 22 0 22;
+}
+
+.menu-role {
+    -fx-text-fill: -couleur-accent;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 0 22 0 22;
+}
+
+.menu-deconnexion {
+    -fx-text-fill: -couleur-accent;
+}
+
+.zone-contenu {
+    -fx-background-color: -couleur-fond;
+    -fx-padding: 24;
+}
+
+.entete-ecran {
+    -fx-spacing: 12;
+    -fx-padding: 0 0 14 0;
 }

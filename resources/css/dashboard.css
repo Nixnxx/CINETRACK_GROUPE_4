@@ -1,23 +1,25 @@
 /* =====================================================================
    Tableau de bord manager (chargé uniquement par dashboard.fxml).
-   Réutilise les couleurs définies dans theme.css (-couleur-...).
+   Réutilise la palette de theme.css (-couleur-...), aucune couleur en dur
+   sauf les séries supplémentaires des graphiques.
    ===================================================================== */
 
 .dash-bandeau {
     -fx-background-color: -couleur-panneau;
-    -fx-border-color: -couleur-bordure;
-    -fx-border-width: 0 0 1 0;
-    -fx-padding: 12 16 12 16;
+    -fx-border-color: -couleur-accent;
+    -fx-border-width: 0 0 2 0;
+    -fx-padding: 16 24 16 24;
 }
 
 .dash-titre {
-    -fx-font-size: 18px;
+    -fx-font-size: 20px;
     -fx-font-weight: bold;
 }
 
 .dash-titre-section {
     -fx-font-size: 14px;
     -fx-font-weight: bold;
+    -fx-padding: 4 0 4 0;
 }
 
 .dash-resume {
@@ -32,42 +34,61 @@
 }
 
 .dash-contenu {
-    -fx-padding: 16;
+    -fx-padding: 24;
+    -fx-spacing: 18;
 }
 
-/* Cartes de chiffres clés */
+/* ---------- Cartes de chiffres clés ---------- */
 .dash-carte {
     -fx-background-color: -couleur-panneau;
+    -fx-background-radius: 8;
     -fx-border-color: -couleur-bordure;
+    -fx-border-radius: 8;
     -fx-border-width: 1;
-    -fx-padding: 14 18 14 18;
-    -fx-spacing: 4;
+    -fx-padding: 18 22 18 22;
+    -fx-spacing: 6;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.5), 14, 0, 0, 4);
+}
+
+.dash-carte:hover {
+    -fx-border-color: -couleur-accent;
 }
 
 .dash-carte-libelle {
     -fx-text-fill: -couleur-texte-doux;
-    -fx-font-size: 12px;
-}
-
-.dash-carte-valeur {
-    -fx-font-size: 24px;
+    -fx-font-size: 11px;
     -fx-font-weight: bold;
 }
 
-/* Graphiques */
+.dash-carte-valeur {
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+}
+
+/* Variante facultative : valeur en rouge */
+.dash-valeur-accent {
+    -fx-text-fill: -couleur-accent;
+}
+
+/* ---------- Graphiques ---------- */
 .dash-graphique {
     -fx-background-color: -couleur-panneau;
+    -fx-background-radius: 8;
     -fx-border-color: -couleur-bordure;
+    -fx-border-radius: 8;
     -fx-border-width: 1;
-    -fx-padding: 8;
+    -fx-padding: 14;
 }
 
 .dash-graphique .chart-title {
     -fx-text-fill: -couleur-texte;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
 }
 
 .dash-graphique .axis {
     -fx-tick-label-fill: -couleur-texte-doux;
+    -fx-tick-label-font-size: 11px;
 }
 
 .dash-graphique .axis-label {
@@ -78,26 +99,43 @@
     -fx-background-color: transparent;
 }
 
-.dash-graphique .chart-vertical-grid-lines,
+.dash-graphique .chart-vertical-grid-lines {
+    -fx-stroke: transparent;
+}
+
 .dash-graphique .chart-horizontal-grid-lines {
     -fx-stroke: -couleur-bordure;
+    -fx-stroke-dash-array: 2 4;
 }
 
 .dash-graphique .default-color0.chart-bar {
     -fx-bar-fill: -couleur-accent;
+    -fx-background-radius: 3 3 0 0;
+}
+
+.dash-graphique .default-color1.chart-bar {
+    -fx-bar-fill: #f5f5f5;
+    -fx-background-radius: 3 3 0 0;
+}
+
+.dash-graphique .default-color2.chart-bar {
+    -fx-bar-fill: #5c5c5c;
+    -fx-background-radius: 3 3 0 0;
 }
 
 .dash-graphique .default-color0.chart-series-line {
     -fx-stroke: -couleur-accent;
+    -fx-stroke-width: 2.5;
 }
 
 .dash-graphique .default-color0.chart-line-symbol {
     -fx-background-color: -couleur-accent, -couleur-panneau;
 }
 
-/* Liste déroulante des films */
+/* ---------- Liste déroulante des films ---------- */
 .dash-combo {
     -fx-background-color: -couleur-champ;
+    -fx-pref-width: 260;
 }
 
 .dash-combo .list-cell {
